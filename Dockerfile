@@ -17,7 +17,7 @@ RUN go build -trimpath \
       -ldflags="-s -w -X main.commit=${COMMIT}" \
       -o /out/nusa-gateway ./cmd/nusa-gateway
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -H -u 65532 nusapeta && apk add --no-cache ca-certificates
 COPY --from=build /out/nusa-serve /usr/local/bin/nusa-serve
 COPY --from=build /out/nusa-gateway /usr/local/bin/nusa-gateway
